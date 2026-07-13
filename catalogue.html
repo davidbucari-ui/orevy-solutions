@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue de formations — Orevy Solutions</title>
+<meta name="description" content="Catalogue public des formations petite enfance animées par David Bucari — Orevy Solutions.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --terra: #C85A2A;
+  --terra-lt: #FAECE7;
+  --terra-dk: #8A3A18;
+  --bg: #F7F3EF;
+  --bg2: #FFFFFF;
+  --ink: #1A0F08;
+  --ink2: #5C4A3A;
+  --ink3: #A08878;
+  --border: #E8DDD5;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 400; line-height: 1.2; }
+a { color: inherit; text-decoration: none; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247, 243, 239, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo { font-family: 'Fraunces', serif; font-size: 20px; letter-spacing: -0.3px; }
+.nav-logo span { color: var(--terra); font-style: italic; }
+.nav-back {
+  font-size: 13px; color: var(--ink2);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: color 0.2s, gap 0.2s;
+}
+.nav-back:hover { color: var(--terra); gap: 9px; }
+
+/* ── HEADER ── */
+.cat-hero {
+  max-width: 1100px; margin: 0 auto;
+  padding: 72px 40px 40px;
+}
+.cat-hero .section-label {
+  font-size: 11px; font-weight: 500; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--terra);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.cat-hero .section-label::before {
+  content: ''; width: 24px; height: 1px; background: var(--terra);
+}
+.cat-hero h1 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  letter-spacing: -0.6px; margin-bottom: 12px;
+}
+.cat-hero h1 em { font-style: italic; color: var(--terra); }
+.cat-hero p { font-size: 15px; color: var(--ink2); max-width: 520px; }
+
+/* ── CATALOGUE ── */
+.catalogue { max-width: 1100px; margin: 0 auto; padding: 8px 40px 88px; }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cat-card {
+  display: flex; flex-direction: column;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--terra);
+  border-radius: var(--radius);
+  padding: 22px 22px 24px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(200, 90, 42, 0.08);
+}
+
+.cat-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 14px;
+}
+.cat-emoji { font-size: 28px; line-height: 1; }
+.cat-badge {
+  font-size: 11px; font-weight: 500; letter-spacing: .03em;
+  padding: 4px 11px; border-radius: 20px; white-space: nowrap;
+  background: var(--terra-lt); color: var(--terra-dk);
+}
+
+.cat-title {
+  font-size: 19px; color: var(--ink);
+  letter-spacing: -0.2px; margin-bottom: 6px;
+}
+.cat-sub {
+  font-size: 13px; color: var(--ink2);
+  line-height: 1.6; margin-bottom: 14px;
+}
+.cat-meta {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  font-size: 12px; color: var(--ink3); margin-bottom: 14px;
+}
+.cat-desc {
+  font-size: 13px; color: var(--ink2);
+  line-height: 1.7; margin-bottom: 18px;
+}
+
+.cat-btn {
+  margin-top: auto;               /* épingle le CTA en bas, quelle que soit la hauteur */
+  width: 100%;
+  background: var(--terra); color: #fff7f3;
+  border: none; border-radius: 40px;
+  padding: 12px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: filter 0.2s, transform 0.15s;
+}
+.cat-btn:hover { filter: brightness(0.92); transform: translateY(-1px); }
+
+/* États (chargement / vide / erreur) */
+.cat-state {
+  grid-column: 1 / -1;
+  text-align: center; padding: 3rem 1rem;
+  font-size: 14px; color: var(--ink3);
+}
+.cat-state.erreur { color: var(--terra); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo { font-family: 'Fraunces', serif; font-size: 16px; }
+.footer-logo span { color: var(--terra); font-style: italic; }
+.footer-copy { font-size: 12px; color: var(--ink3); }
+
+/* ── ANIMATION ── */
+.fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .cat-hero { padding: 48px 20px 28px; }
+  .catalogue { padding: 8px 20px 64px; }
+  footer { flex-direction: column; gap: 14px; text-align: center; padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Orevy <span>Solutions</span></div>
+  <a class="nav-back" href="index.html">← Retour au site</a>
+</nav>
+
+<header class="cat-hero">
+  <div class="section-label">Catalogue</div>
+  <h1>Nos <em>formations</em><br>petite enfance</h1>
+  <p>Des formations ancrées dans la réalité du terrain, animées par David Bucari — éducateur de jeunes enfants et formateur.</p>
+</header>
+
+<section class="catalogue">
+  <div class="cat-grid" id="cat-grid">
+    <p class="cat-state">Chargement du catalogue…</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Orevy <span>Solutions</span></div>
+  <div class="footer-copy">© 2026 Orevy Solutions — David Bucari</div>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// Catalogue public Orevy Solutions — version vanilla (charte terracotta)
+// Lit la table `formations` du projet FORMATIONS en lecture seule via le proxy
+// mutualisé. AUCUNE clé côté client : le Worker injecte SUPA_KEY_FORMATIONS.
+// Ne montre que les formations actives, triées par `ordre`.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const PROXY_BASE =
+  'https://orevy-proxy.david-bucari.workers.dev/supabase/formations/rest/v1';
+
+// On ne demande QUE les colonnes vitrine (rien de sensible ne transite).
+const COLS = [
+  'slug', 'titre', 'sous_titre', 'emoji', 'couleur1', 'couleur2',
+  'description', 'duree', 'nb_modules', 'categorie',
+].join(',');
+
+const CATALOGUE_URL =
+  PROXY_BASE + '/formations' +
+  '?select=' + COLS +
+  '&actif=eq.true' +
+  '&order=ordre.asc';
+
+// ── Code couleur par axe — RECOLORÉ CHARTE SOLUTIONS ─────────────────────────
+// Contrairement au catalogue Formations (teal / violet), on reste ici dans la
+// famille chaude terracotta : chaque axe est différencié par une nuance qui
+// s'harmonise avec --terra. bg = fond du badge, text = texte, accent = barre haute.
+const AXES = {
+  'Socle · Fondamentaux':    { bg: '#FAECE7', text: '#8A3A18', accent: '#C85A2A' }, // terracotta
+  'Posture professionnelle': { bg: '#F4EAE1', text: '#7A4A2C', accent: '#B06B41' }, // argile chaude
+  'Neurosciences':           { bg: '#F5EDDD', text: '#7A5A1C', accent: '#C0913C' }, // ocre / ambre
+  'Management & QVT':         { bg: '#F8E7E4', text: '#8A2F30', accent: '#C0574E' }, // brique / rosé
+};
+const AXE_DEFAUT = { bg: '#F1EAE4', text: '#5C4A3A', accent: '#C85A2A' };
+
+function axeStyle(categorie) {
+  return AXES[categorie] || AXE_DEFAUT;
+}
+
+const grid = document.getElementById('cat-grid');
+
+// Observer dédié pour animer les cartes ajoutées dynamiquement après le fetch.
+const catObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      catObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+// Petit helper de création d'élément (textContent → pas d'injection HTML).
+function el(tag, cls, txt) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt != null) n.textContent = txt;
+  return n;
+}
+
+function renderFiche(f) {
+  const axe = axeStyle(f.categorie);
+  // Barre haute + CTA suivent l'accent de l'axe (charte). On ignore volontairement
+  // f.couleur1 côté vitrine : ces couleurs viennent de la base Formations et
+  // sortiraient de la palette terracotta.
+  const accent = axe.accent;
+
+  const card = el('article', 'cat-card fade-up');
+  card.style.borderTopColor = accent;
+
+  // Ligne haute : emoji + badge d'axe
+  const top = el('div', 'cat-top');
+  top.appendChild(el('span', 'cat-emoji', f.emoji || '📘'));
+  if (f.categorie) {
+    const badge = el('span', 'cat-badge', f.categorie);
+    badge.style.background = axe.bg;
+    badge.style.color = axe.text;
+    top.appendChild(badge);
+  }
+  card.appendChild(top);
+
+  // Titre + sous-titre
+  card.appendChild(el('h3', 'cat-title', f.titre));
+  if (f.sous_titre) card.appendChild(el('p', 'cat-sub', f.sous_titre));
+
+  // Méta : durée + nombre de modules
+  if (f.duree || f.nb_modules != null) {
+    const meta = el('div', 'cat-meta');
+    if (f.duree) meta.appendChild(el('span', null, '⏱ ' + f.duree));
+    if (f.nb_modules != null) meta.appendChild(el('span', null, '▦ ' + f.nb_modules + ' modules'));
+    card.appendChild(meta);
+  }
+
+  // Description courte
+  if (f.description) card.appendChild(el('p', 'cat-desc', f.description));
+
+  // CTA — la capture de lead se fait sur la page détail, pas sur la carte.
+  const btn = el('button', 'cat-btn', 'En savoir plus →');
+  btn.style.background = accent;
+  btn.addEventListener('click', () => voirDetail(f.slug));
+  card.appendChild(btn);
+
+  return card;
+}
+
+function voirDetail(slug) {
+  // ➜ CHANTIER SUIVANT : page détail publique + formulaire de capture de lead.
+  // Quand elle existera, décommenter la ligne ci-dessous :
+  // window.location.href = 'detail.html?f=' + encodeURIComponent(slug);
+
+  // Repli provisoire tant que la page détail n'est pas en ligne : section contact.
+  window.location.href = 'index.html#contact';
+}
+
+function setState(message, kind) {
+  grid.innerHTML = '';
+  grid.appendChild(el('p', 'cat-state' + (kind ? ' ' + kind : ''), message));
+}
+
+// ── Chargement ───────────────────────────────────────────────────────────────
+fetch(CATALOGUE_URL, { headers: { Accept: 'application/json' } })
+  .then((r) => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
+  .then((data) => {
+    const list = Array.isArray(data) ? data : [];
+    if (list.length === 0) {
+      setState('Aucune formation disponible pour le moment.');
+      return;
+    }
+    grid.innerHTML = '';
+    list.forEach((f) => {
+      const card = renderFiche(f);
+      grid.appendChild(card);
+      catObserver.observe(card);
+    });
+  })
+  .catch(() => {
+    setState('Le catalogue est momentanément indisponible.', 'erreur');
+  });
+</script>
+
+</body>
+</html>
