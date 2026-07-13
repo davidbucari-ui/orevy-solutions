@@ -296,12 +296,8 @@ function renderFiche(f) {
 }
 
 function voirDetail(slug) {
-  // ➜ CHANTIER SUIVANT : page détail publique + formulaire de capture de lead.
-  // Quand elle existera, décommenter la ligne ci-dessous :
-  // window.location.href = 'detail.html?f=' + encodeURIComponent(slug);
-
-  // Repli provisoire tant que la page détail n'est pas en ligne : section contact.
-  window.location.href = 'index.html#contact';
+  // Page détail publique + formulaire de capture de lead.
+  window.location.href = 'detail.html?f=' + encodeURIComponent(slug);
 }
 
 function setState(message, kind) {
