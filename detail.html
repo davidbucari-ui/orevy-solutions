@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation — Orevy Solutions</title>
+<meta name="description" content="Détail d'une formation petite enfance — Orevy Solutions, David Bucari.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --terra: #C85A2A;
+  --terra-lt: #FAECE7;
+  --terra-dk: #8A3A18;
+  --bg: #F7F3EF;
+  --bg2: #FFFFFF;
+  --ink: #1A0F08;
+  --ink2: #5C4A3A;
+  --ink3: #A08878;
+  --border: #E8DDD5;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 400; line-height: 1.2; }
+a { color: inherit; text-decoration: none; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247, 243, 239, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo { font-family: 'Fraunces', serif; font-size: 20px; letter-spacing: -0.3px; }
+.nav-logo span { color: var(--terra); font-style: italic; }
+.nav-back {
+  font-size: 13px; color: var(--ink2);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: color 0.2s, gap 0.2s;
+}
+.nav-back:hover { color: var(--terra); gap: 9px; }
+
+/* ── WRAPPER ── */
+.detail { max-width: 760px; margin: 0 auto; padding: 56px 40px 88px; }
+
+/* États */
+.detail-state { text-align: center; padding: 4rem 1rem; font-size: 14px; color: var(--ink3); }
+.detail-state.erreur { color: var(--terra); }
+.detail-state a { color: var(--terra); font-weight: 500; }
+
+/* ── EN-TÊTE FORMATION ── */
+.d-top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.d-emoji {
+  width: 64px; height: 64px; flex-shrink: 0;
+  border-radius: var(--radius);
+  background: var(--terra-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; line-height: 1;
+}
+.d-badge {
+  font-size: 12px; font-weight: 500; letter-spacing: .03em;
+  padding: 5px 12px; border-radius: 20px; white-space: nowrap;
+  background: var(--terra-lt); color: var(--terra-dk);
+}
+.d-title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  letter-spacing: -0.6px; margin-bottom: 12px; color: var(--ink);
+}
+.d-sub {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.7; margin-bottom: 20px; max-width: 560px;
+}
+.d-meta {
+  display: flex; gap: 20px; flex-wrap: wrap;
+  font-size: 13px; color: var(--ink3);
+  padding: 14px 0; margin-bottom: 28px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.d-meta strong { color: var(--ink2); font-weight: 500; }
+
+.d-desc {
+  font-size: 15px; color: var(--ink2);
+  line-height: 1.8; margin-bottom: 40px;
+  white-space: pre-line;  /* respecte les retours à la ligne éventuels de la base */
+}
+
+/* ── FORMULAIRE DE CAPTURE DE LEAD ── */
+.lead {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--terra);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.lead h2 { font-size: 22px; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.3px; }
+.lead .lead-intro { font-size: 14px; color: var(--ink2); margin-bottom: 24px; }
+
+.lead-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.lead-field { margin-bottom: 14px; }
+.lead-label {
+  font-size: 11px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--ink3); display: block; margin-bottom: 6px;
+}
+.lead-input, .lead-textarea {
+  width: 100%; padding: 11px 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  background: var(--bg); color: var(--ink); outline: none;
+  transition: border-color 0.2s;
+}
+.lead-textarea { resize: vertical; min-height: 110px; }
+.lead-input:focus, .lead-textarea:focus { border-color: var(--terra); }
+
+.lead-btn {
+  width: 100%; margin-top: 8px;
+  background: var(--terra); color: #fff7f3;
+  border: none; border-radius: 40px; padding: 13px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: background 0.2s, transform 0.15s;
+}
+.lead-btn:hover { background: var(--terra-dk); transform: translateY(-1px); }
+
+.lead-alt {
+  text-align: center; font-size: 13px; color: var(--ink3);
+  margin-top: 18px;
+}
+.lead-alt a { color: var(--terra); font-weight: 500; }
+
+/* ── SECTIONS DÉTAIL (objectifs, programme, public visé…) ── */
+.d-section { margin-bottom: 34px; }
+.d-section h3 {
+  font-size: 20px; color: var(--ink);
+  letter-spacing: -0.2px; margin-bottom: 14px;
+}
+.d-section p {
+  font-size: 15px; color: var(--ink2);
+  line-height: 1.8; white-space: pre-line;   /* respecte les retours à la ligne de la base */
+}
+.d-section ul { list-style: none; }
+.d-section li {
+  font-size: 15px; color: var(--ink2); line-height: 1.6;
+  padding: 9px 0 9px 24px; position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.d-section li:last-child { border-bottom: none; }
+.d-section li::before {
+  content: ''; position: absolute; left: 3px; top: 15px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent, var(--terra));   /* puce à la couleur de l'axe */
+}
+
+/* Tarif — pastille mise en avant, juste avant le formulaire */
+.d-tarif {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--terra-lt); color: var(--terra-dk);
+  font-size: 14px; padding: 10px 18px; border-radius: 40px;
+  margin-bottom: 34px;
+}
+.d-tarif strong { font-weight: 500; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo { font-family: 'Fraunces', serif; font-size: 16px; }
+.footer-logo span { color: var(--terra); font-style: italic; }
+.footer-copy { font-size: 12px; color: var(--ink3); }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .detail { padding: 40px 20px 64px; }
+  .lead { padding: 24px 20px; }
+  .lead-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 14px; text-align: center; padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Orevy <span>Solutions</span></div>
+  <a class="nav-back" href="catalogue.html">← Catalogue</a>
+</nav>
+
+<main class="detail">
+  <!-- État de chargement / erreur / introuvable -->
+  <div id="detail-state" class="detail-state">Chargement de la formation…</div>
+
+  <!-- Contenu (rempli par JS, masqué au départ) -->
+  <div id="detail-content" style="display:none">
+    <div class="d-top">
+      <div class="d-emoji" id="d-emoji">📘</div>
+      <span class="d-badge" id="d-badge" style="display:none"></span>
+    </div>
+
+    <h1 class="d-title" id="d-title"></h1>
+    <p class="d-sub" id="d-sub" style="display:none"></p>
+
+    <div class="d-meta" id="d-meta" style="display:none"></div>
+
+    <div class="d-desc" id="d-desc" style="display:none"></div>
+
+    <!-- Sections détaillées : n'apparaissent que si le champ est rempli en base -->
+    <div id="d-sections"></div>
+
+    <!-- Tarif : pastille, juste avant le formulaire -->
+    <div class="d-tarif" id="d-tarif" style="display:none"></div>
+
+    <!-- FORMULAIRE DE CAPTURE DE LEAD -->
+    <section class="lead">
+      <h2>Cette formation vous intéresse ?</h2>
+      <p class="lead-intro">Laissez-nous vos coordonnées — David vous recontacte sous 48h pour préciser vos besoins et construire une proposition adaptée à votre structure.</p>
+
+      <div class="lead-row">
+        <div>
+          <label class="lead-label">Nom / Structure</label>
+          <input type="text" id="lead-nom" class="lead-input" placeholder="Votre nom ou structure">
+        </div>
+        <div>
+          <label class="lead-label">Email</label>
+          <input type="email" id="lead-email" class="lead-input" placeholder="votre@email.com">
+        </div>
+      </div>
+
+      <div class="lead-field">
+        <label class="lead-label">Téléphone <span style="text-transform:none;letter-spacing:0">(facultatif)</span></label>
+        <input type="tel" id="lead-tel" class="lead-input" placeholder="06 12 34 56 78">
+      </div>
+
+      <div class="lead-field">
+        <label class="lead-label">Votre message</label>
+        <textarea id="lead-msg" class="lead-textarea" placeholder="Nombre de participants, dates envisagées, contexte de votre structure…"></textarea>
+      </div>
+
+      <button class="lead-btn" id="lead-btn">Envoyer ma demande →</button>
+
+      <p class="lead-alt">
+        Ou réservez directement un créneau de 30 min —
+        <a href="https://calendly.com" target="_blank" rel="noopener">choisir un horaire</a>
+      </p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">Orevy <span>Solutions</span></div>
+  <div class="footer-copy">© 2026 Orevy Solutions — David Bucari</div>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// Page détail publique Orevy Solutions — version vanilla (charte terracotta)
+// Lit UNE formation (par slug) via le proxy mutualisé, en lecture seule, avec
+// EXACTEMENT les mêmes colonnes vitrine que le catalogue (aucun risque de 400 :
+// on ne demande aucune colonne inconnue). Capture de lead en mailto (aucun
+// backend requis), formation pré-remplie dans l'objet et le corps du message.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const PROXY_BASE =
+  'https://orevy-proxy.david-bucari.workers.dev/supabase/formations/rest/v1';
+
+const COLS = [
+  'slug', 'titre', 'sous_titre', 'emoji', 'couleur1', 'couleur2',
+  'description', 'duree', 'nb_modules', 'categorie',
+  'en_ligne', 'reference',
+  // Champs fiche complète (ajoutés en base)
+  'objectifs', 'public_vise', 'prerequis', 'programme',
+  'methodes', 'evaluation', 'tarif',
+].join(',');
+
+// Mêmes couleurs d'axe que le catalogue (famille terracotta).
+const AXES = {
+  'Socle · Fondamentaux':    { bg: '#FAECE7', text: '#8A3A18', accent: '#C85A2A' },
+  'Posture professionnelle': { bg: '#F4EAE1', text: '#7A4A2C', accent: '#B06B41' },
+  'Neurosciences':           { bg: '#F5EDDD', text: '#7A5A1C', accent: '#C0913C' },
+  'Management & QVT':         { bg: '#F8E7E4', text: '#8A2F30', accent: '#C0574E' },
+};
+const AXE_DEFAUT = { bg: '#F1EAE4', text: '#5C4A3A', accent: '#C85A2A' };
+function axeStyle(cat) { return AXES[cat] || AXE_DEFAUT; }
+
+const EMAIL_CONTACT = 'david.bucari@gmail.com';
+
+const stateEl   = document.getElementById('detail-state');
+const contentEl = document.getElementById('detail-content');
+
+function showState(message, kind, withLink) {
+  contentEl.style.display = 'none';
+  stateEl.style.display = 'block';
+  stateEl.className = 'detail-state' + (kind ? ' ' + kind : '');
+  stateEl.textContent = message + (withLink ? '  ' : '');
+  if (withLink) {
+    const a = document.createElement('a');
+    a.href = 'catalogue.html';
+    a.textContent = 'Retour au catalogue';
+    stateEl.appendChild(a);
+  }
+}
+
+// Récupération du slug dans l'URL (?f=slug)
+const slug = new URLSearchParams(window.location.search).get('f');
+
+if (!slug) {
+  showState('Aucune formation sélectionnée. ', 'erreur', true);
+} else {
+  const DETAIL_URL =
+    PROXY_BASE + '/formations' +
+    '?select=' + COLS +
+    '&actif=eq.true' +
+    '&slug=eq.' + encodeURIComponent(slug) +
+    '&limit=1';
+
+  fetch(DETAIL_URL, { headers: { Accept: 'application/json' } })
+    .then((r) => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then((data) => {
+      const f = Array.isArray(data) ? data[0] : null;
+      if (!f) {
+        showState('Formation introuvable ou plus disponible. ', 'erreur', true);
+        return;
+      }
+      remplir(f);
+    })
+    .catch(() => {
+      showState('Le catalogue est momentanément indisponible. ', 'erreur', true);
+    });
+}
+
+function remplir(f) {
+  const axe = axeStyle(f.categorie);
+  document.title = (f.titre || 'Formation') + ' — Orevy Solutions';
+
+  // Emoji
+  document.getElementById('d-emoji').textContent = f.emoji || '📘';
+
+  // Badge d'axe
+  if (f.categorie) {
+    const badge = document.getElementById('d-badge');
+    badge.textContent = f.categorie;
+    badge.style.background = axe.bg;
+    badge.style.color = axe.text;
+    badge.style.display = 'inline-block';
+  }
+
+  // Titre + sous-titre
+  document.getElementById('d-title').textContent = f.titre || '';
+  if (f.sous_titre) {
+    const sub = document.getElementById('d-sub');
+    sub.textContent = f.sous_titre;
+    sub.style.display = 'block';
+  }
+
+  // Méta : durée, modules, format, référence
+  const meta = document.getElementById('d-meta');
+  const items = [];
+  if (f.duree) items.push(['⏱', f.duree]);
+  if (f.nb_modules != null) items.push(['▦', f.nb_modules + ' modules']);
+  if (f.en_ligne === true) items.push(['🖥', 'Disponible en ligne']);
+  items.forEach(([icon, val]) => {
+    const s = document.createElement('span');
+    const strong = document.createElement('strong');
+    strong.textContent = val;
+    s.append(icon + ' ', strong);
+    meta.appendChild(s);
+  });
+  if (f.reference) {
+    const s = document.createElement('span');
+    s.textContent = 'Réf. ' + f.reference;   // discret, non gras
+    meta.appendChild(s);
+  }
+  if (meta.children.length) meta.style.display = 'flex';
+
+  // Description longue
+  if (f.description) {
+    const desc = document.getElementById('d-desc');
+    desc.textContent = f.description;   // textContent → pas d'injection HTML
+    desc.style.display = 'block';
+  }
+
+  // Couleur d'accent de l'axe → puces des sections
+  document.querySelector('.detail').style.setProperty('--accent', axe.accent);
+
+  // ── Sections détaillées ────────────────────────────────────────────────────
+  // Chaque section ne s'affiche que si le champ est rempli en base.
+  // Pour objectifs / programme : une ligne = une puce.
+  const sections = document.getElementById('d-sections');
+
+  function lignesDe(texte) {
+    return texte.split('\n').map((l) => l.trim()).filter(Boolean);
+  }
+  function ajoutListe(titre, texte) {
+    if (!texte || !texte.trim()) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'd-section';
+    const h = document.createElement('h3');
+    h.textContent = titre;
+    const ul = document.createElement('ul');
+    lignesDe(texte).forEach((ligne) => {
+      const li = document.createElement('li');
+      li.textContent = ligne;           // textContent → pas d'injection
+      ul.appendChild(li);
+    });
+    wrap.append(h, ul);
+    sections.appendChild(wrap);
+  }
+  function ajoutTexte(titre, texte) {
+    if (!texte || !texte.trim()) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'd-section';
+    const h = document.createElement('h3');
+    h.textContent = titre;
+    const p = document.createElement('p');
+    p.textContent = texte;              // white-space:pre-line respecte les sauts de ligne
+    wrap.append(h, p);
+    sections.appendChild(wrap);
+  }
+
+  ajoutListe('Objectifs pédagogiques', f.objectifs);
+  ajoutListe('Programme', f.programme);
+  ajoutTexte('Public visé', f.public_vise);
+  ajoutTexte('Prérequis', f.prerequis);
+  ajoutTexte('Méthodes & modalités', f.methodes);
+  ajoutTexte('Évaluation', f.evaluation);
+
+  // Tarif (pastille)
+  if (f.tarif && f.tarif.trim()) {
+    const t = document.getElementById('d-tarif');
+    const strong = document.createElement('strong');
+    strong.textContent = f.tarif;
+    t.append('💶 Tarif : ', strong);
+    t.style.display = 'inline-flex';
+  }
+
+  // Barre haute du bloc lead + boutons suivent l'accent de l'axe
+  document.querySelector('.lead').style.borderTopColor = axe.accent;
+  document.getElementById('lead-btn').style.background = axe.accent;
+
+  // Affiche le contenu
+  stateEl.style.display = 'none';
+  contentEl.style.display = 'block';
+
+  // Branche l'envoi du lead (mailto) avec la formation pré-remplie
+  brancherFormulaire(f);
+}
+
+function brancherFormulaire(f) {
+  const btn = document.getElementById('lead-btn');
+  btn.addEventListener('click', () => {
+    const nom   = document.getElementById('lead-nom').value.trim();
+    const email = document.getElementById('lead-email').value.trim();
+    const tel   = document.getElementById('lead-tel').value.trim();
+    const msg   = document.getElementById('lead-msg').value.trim();
+
+    if (!nom || !email) {
+      alert('Merci d’indiquer au moins votre nom / structure et votre email.');
+      return;
+    }
+
+    const sujet = encodeURIComponent(
+      'Demande d’info — ' + (f.titre || 'formation') + ' (' + nom + ')'
+    );
+    const corps = encodeURIComponent(
+      'Bonjour David,\n\n' +
+      'Je souhaite en savoir plus sur la formation « ' + (f.titre || '') + ' ».\n\n' +
+      'Nom / Structure : ' + nom + '\n' +
+      'Email : ' + email + '\n' +
+      (tel ? 'Téléphone : ' + tel + '\n' : '') +
+      '\nMessage :\n' + (msg || '(aucun message complémentaire)') + '\n\n' +
+      'Cordialement,\n' + nom
+    );
+
+    window.location.href =
+      'mailto:' + EMAIL_CONTACT + '?subject=' + sujet + '&body=' + corps;
+  });
+}
+</script>
+
+</body>
+</html>
