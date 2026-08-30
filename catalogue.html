@@ -306,7 +306,11 @@ function setState(message, kind) {
 }
 
 // ── Chargement ───────────────────────────────────────────────────────────────
-fetch(CATALOGUE_URL, { headers: { Accept: 'application/json' } })
+// Requête volontairement « simple » au sens CORS : AUCUN en-tête personnalisé,
+// donc aucun préliminaire OPTIONS. Ne jamais réintroduire apikey / Authorization
+// / Content-Type ici : le Worker ignore les en-têtes du client et injecte
+// lui-même SUPA_KEY_FORMATIONS côté serveur.
+fetch(CATALOGUE_URL)
   .then((r) => {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
