@@ -279,7 +279,7 @@ function renderFiche(f) {
   if (f.duree || f.nb_modules != null) {
     const meta = el('div', 'cat-meta');
     if (f.duree) meta.appendChild(el('span', null, '⏱ ' + f.duree));
-    if (f.nb_modules != null) meta.appendChild(el('span', null, '▦ ' + f.nb_modules + ' modules'));
+    if (f.nb_modules != null) meta.appendChild(el('span', null, '▦ ' + f.nb_modules + ' module' + (f.nb_modules > 1 ? 's' : '')));
     card.appendChild(meta);
   }
 

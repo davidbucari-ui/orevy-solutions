@@ -325,7 +325,10 @@ if (!slug) {
     '&slug=eq.' + encodeURIComponent(slug) +
     '&limit=1';
 
-  fetch(DETAIL_URL, { headers: { Accept: 'application/json' } })
+  // Requête « simple » au sens CORS : aucun en-tête personnalisé, donc aucun
+  // préliminaire OPTIONS. Ne jamais réintroduire apikey / Authorization /
+  // Content-Type : le Worker injecte lui-même la clé côté serveur.
+  fetch(DETAIL_URL)
     .then((r) => {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
@@ -371,7 +374,7 @@ function remplir(f) {
   const meta = document.getElementById('d-meta');
   const items = [];
   if (f.duree) items.push(['⏱', f.duree]);
-  if (f.nb_modules != null) items.push(['▦', f.nb_modules + ' modules']);
+  if (f.nb_modules != null) items.push(['▦', f.nb_modules + ' module' + (f.nb_modules > 1 ? 's' : '')]);
   if (f.en_ligne === true) items.push(['🖥', 'Disponible en ligne']);
   items.forEach(([icon, val]) => {
     const s = document.createElement('span');
